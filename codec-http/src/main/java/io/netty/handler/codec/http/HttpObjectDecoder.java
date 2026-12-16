@@ -1035,14 +1035,6 @@ public abstract class HttpObjectDecoder extends ByteToMessageDecoder {
 
         aStart = findNonSPLenient(sb, 0);
         aEnd = findSPLenient(sb, aStart);
-        // HttpMethod.valueOf(...) trims the method token, so a control char inside it must be rejected here.
-        for (int i = aStart; i < aEnd; i++) {
-            char c = sb.charAtUnsafe(i);
-            if (isControlOrWhitespaceAsciiChar(c)) {
-                throw new IllegalArgumentException(
-                        "Illegal character in request line: 0x" + Integer.toHexString(c));
-            }
-        }
 
         bStart = findNonSPLenient(sb, aEnd);
         bEnd = findSPLenient(sb, bStart);
